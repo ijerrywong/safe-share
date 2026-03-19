@@ -54,7 +54,11 @@ sudo apt-get install tesseract-ocr
 # Download from https://github.com/UB-Mannheim/tesseract/wiki
 ```
 
-### Basic Usage
+### Usage
+
+#### Option 1: Command Line Tool
+
+```bash
 
 ```bash
 # Scan a text file
@@ -70,6 +74,32 @@ python3 main.py --file screenshot.png --verbose
 python3 main.py --file screenshot.png --mode strict     # Maximum protection
 python3 main.py --file screenshot.png --mode balanced   # Balance
 python3 main.py --file screenshot.png --mode relaxed    # Minimal
+```
+
+#### Option 2: As OpenClaw Skill
+
+To use as an OpenClaw skill, copy the skill file to your skills directory:
+
+```bash
+# Find your OpenClaw skills directory (usually ~/.openclaw/skills/)
+# Create the directory if it doesn't exist
+mkdir -p ~/.openclaw/skills/
+
+# Copy the skill file
+cp SKILL.md ~/.openclaw/skills/safe-share.md
+
+# Or for Chinese version
+cp SKILL_CN.md ~/.openclaw/skills/safe-share-cn.md
+```
+
+Then you can use it directly in OpenClaw:
+```
+Scan this file for sensitive information before sharing
+```
+
+Or:
+```
+Use safe-share to check this screenshot
 ```
 
 ### Output Files
