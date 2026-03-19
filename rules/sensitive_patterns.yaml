@@ -1,0 +1,324 @@
+# Safe Share - Enhanced Sensitive Pattern Detection Rules
+# Priority: P0 (Critical) > P1 (High) > P2 (Medium)
+
+patterns:
+  # ═══════════════════════════════════════════════════════════════
+  # P0 - CRITICAL (Always masked) - Credentials, Secrets, PII
+  # ═══════════════════════════════════════════════════════════════
+
+  # API Keys and Tokens
+  - name: api_secret_key_pattern
+    pattern: "(?i)API[_-]?SECRET[_-]?KEY\\s*[=:]\\s*[a-zA-Z0-9_-]{10,}"
+    level: P0
+    category: credential
+    description: API Secret Key assignment
+    why: API secret keys provide authenticated access to services
+
+  - name: secret_key_assignment
+    pattern: "(?i)SECRET[_-]?KEY\\s*[=:]\\s*[a-zA-Z0-9_-]{10,}"
+    level: P0
+    category: credential
+    description: Secret key assignment
+    why: Secret keys authenticate API requests
+
+  - name: anthropic_api_key
+    pattern: "sk-ant-[a-zA-Z0-9_-]{20,}"
+    level: P0
+    category: credential
+    description: Anthropic API key
+    why: API keys provide authenticated access
+
+  - name: openai_api_key
+    pattern: "sk-[a-zA-Z0-9]{20,}"
+    level: P0
+    category: credential
+    description: OpenAI API key
+    why: API keys provide authenticated access
+
+  - name: aws_access_key
+    pattern: "AKIA[0-9A-Z]{16}"
+    level: P0
+    category: credential
+    description: AWS Access Key ID
+    why: AWS keys provide account access
+
+  - name: github_token
+    pattern: "ghp_[a-zA-Z0-9]{36}"
+    level: P0
+    category: credential
+    description: GitHub Personal Access Token
+    why: Tokens provide repository access
+
+  - name: jwt_token
+    pattern: "eyJ[a-zA-Z0-9_-]+\\.[a-zA-Z0-9_-]+\\.[a-zA-Z0-9_-]+"
+    level: P0
+    category: credential
+    description: JWT authentication token
+    why: JWT tokens contain authentication claims
+
+  - name: bearer_token
+    pattern: "(?i)Bearer\\s+[a-zA-Z0-9_-]{20,}"
+    level: P0
+    category: credential
+    description: Bearer authentication token
+    why: Bearer tokens provide API access
+
+  - name: ssh_private_key
+    pattern: "BEGIN.*PRIVATE.*KEY"
+    level: P0
+    category: credential
+    description: SSH private key
+    why: Private keys allow authentication as the owner
+
+  # Database Credentials
+  - name: db_password_assignment
+    pattern: "(?i)DB[_-]?PASS\\s*[=:]\\s*[a-zA-Z0-9_-]{6,}"
+    level: P0
+    category: credential
+    description: Database password assignment
+    why: Database passwords provide direct access to data
+
+  - name: database_url_with_password
+    pattern: "[a-zA-Z]+://[^@]+:[^@]+@"
+    level: P0
+    category: credential
+    description: Database URL with embedded password
+    why: URLs with passwords expose credentials
+
+  # Phone Numbers
+  - name: phone_number_standard
+    pattern: "\\d{3}[-.\\s]?\\d{3}[-.\\s]?\\d{4}"
+    level: P0
+    category: personal
+    description: Phone number
+    why: Phone numbers are personally identifiable information (PII)
+
+  - name: phone_number_intl
+    pattern: "\\+\\d{1,3}[-.\\s]?\\d{3}[-.\\s]?\\d{3}[-.\\s]?\\d{4}"
+    level: P0
+    category: personal
+    description: International phone number
+    why: Phone numbers are PII
+
+  # Email Addresses
+  - name: email_address
+    pattern: "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
+    level: P0
+    category: personal
+    description: Email address
+    why: Email addresses are PII and can be used for social engineering
+
+  # Credit Cards
+  - name: credit_card
+    pattern: "\\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13})\\b"
+    level: P0
+    category: financial
+    description: Credit card number
+    why: Credit card numbers are financial PII
+
+  # ═══════════════════════════════════════════════════════════════
+  # P1 - HIGH RISK (Masked by default) - Paths, Infrastructure, Configs
+  # ═══════════════════════════════════════════════════════════════
+
+  # Database Usernames
+  - name: db_username
+    pattern: "(?i)DB[_-]?USER\\s*[=:]\\s*[a-zA-Z0-9_-]{3,}"
+    level: P1
+    category: credential
+    description: Database username assignment
+    why: Database usernames are weak points when combined with passwords
+
+  # Local Server Addresses
+  - name: localhost_with_port
+    pattern: "https?://(localhost|127\\.0\\.0\\.1|0\\.0\\.0\\.0|::1):\\d{1,5}"
+    level: P1
+    category: infrastructure
+    description: Localhost service with port
+    why: Reveals internal service configuration and ports
+
+  - name: local_ip_with_port
+    pattern: "\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}:\\d{1,5}"
+    level: P1
+    category: infrastructure
+    description: Local IP address with port
+    why: Reveals internal network topology and service ports
+
+  # File Paths - Sensitive Directories
+  - name: file_path_env
+    pattern: "[/\\w\\.]*\\.env[/\\w\\.]*"
+    level: P1
+    category: path
+    description: Environment file path
+    why: Reveals config locations and may contain secrets
+
+  - name: file_path_secrets
+    pattern: "[/\\w\\.]*secret[s]?[/\\w\\.]*"
+    level: P1
+    category: path
+    description: Secrets directory path
+    why: Reveals secrets storage location
+
+  - name: file_path_ssh
+    pattern: "[/\\w\\.]*\\.ssh[/\\w\\.]*"
+    level: P1
+    category: path
+    description: SSH directory path
+    why: SSH paths reveal key locations
+
+  - name: file_path_openclaw
+    pattern: "[/\\w\\.]*\\.openclaw[/\\w\\.]*"
+    level: P1
+    category: path
+    description: OpenClaw config path
+    why: Reveals AI assistant config
+
+  - name: file_path_claude
+    pattern: "[/\\w\\.]*\\.claude[/\\w\\.]*"
+    level: P1
+    category: path
+    description: Claude config path
+    why: Reveals AI assistant configuration
+
+  - name: file_path_user_memory
+    pattern: "[/\\w\\.]*(USER|MEMORY|IDENTITY|SOUL)\\.md[/\\w\\.]*"
+    level: P1
+    category: path
+    description: AI memory file path
+    why: Memory files may contain sensitive context and preferences
+
+  - name: file_path_workspace
+    pattern: "[/\\w\\.]*workspace[/\\w\\.]*"
+    level: P1
+    category: path
+    description: Workspace directory path
+    why: Reveals project structure and working directory
+
+  # Infrastructure
+  - name: internal_url
+    pattern: "https?://(internal|staging|dev|test|local|127\\.0\\.0\\.1)[a-zA-Z0-9.-]*\\.[a-zA-Z]{2,}"
+    level: P1
+    category: infrastructure
+    description: Internal or development URL
+    why: Internal URLs expose infrastructure
+
+  - name: s3_bucket
+    pattern: "s3://[a-zA-Z0-9.-]+"
+    level: P1
+    category: infrastructure
+    description: S3 bucket reference
+    why: Bucket names expose cloud infrastructure
+
+  - name: docker_container
+    pattern: "[a-f0-9]{12}"
+    level: P1
+    category: infrastructure
+    description: Docker container ID
+    why: Container IDs expose infrastructure details
+
+  # Identifiers
+  - name: uuid
+    pattern: "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+    level: P1
+    category: identifier
+    description: UUID identifier
+    why: UUIDs may identify internal resources or users
+
+  # ═══════════════════════════════════════════════════════════════
+  # P2 - MEDIUM RISK (Warning only) - Business info, device info
+  # ═══════════════════════════════════════════════════════════════
+
+  # Device Information
+  - name: device_info_pattern
+    pattern: "[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+(?:\\s|\\(|\\))?(?:MacBook|MacBookPro|iMac|iPhone|iPad|Android|Windows|Linux)"
+    level: P2
+    category: business
+    description: Device identifier with hostname
+    why: Device names may reveal personal hardware
+
+  - name: username_at_host
+    pattern: "[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+"
+    level: P2
+    category: business
+    description: Username@hostname pattern
+    why: May reveal system user and hostname information
+
+  # Project Names
+  - name: project_name_assignment
+    pattern: "(?i)project[_-]?name\\s*[=:]\\s*[\"']?[a-zA-Z0-9_-]+[\"']?"
+    level: P2
+    category: business
+    description: Project name assignment
+    why: Project names may reveal business context
+
+  # Environment Names
+  - name: environment_name
+    pattern: "(?i)(ENV|environment|env)[\"']?:\\s*[\"']?(production|staging|dev|development|test)[\"']?"
+    level: P2
+    category: infrastructure
+    description: Environment name
+    why: Environment names reveal deployment context
+
+keywords:
+  P0:
+    - API_SECRET_KEY
+    - SECRET_KEY
+    - API_KEY
+    - PASSWORD
+    - PASSWD
+    - PWD
+    - DB_PASSWORD
+    - DB_PASS
+    - SECRET
+    - TOKEN
+    - PRIVATE_KEY
+    - BEGIN PRIVATE KEY
+    - BEARER
+    - AUTHORIZATION
+    - COOKIE
+    - WEBHOOK
+    - PHONE
+    - EMAIL
+    - CREDIT_CARD
+
+  P1:
+    - DB_USER
+    - DB_HOST
+    - DB_NAME
+    - DATABASE
+    - MONGO_URI
+    - REDIS_URL
+    - .env
+    - .aws
+    - .ssh
+    - .kube
+    - secrets/
+    - USER.md
+    - MEMORY.md
+    - IDENTITY.md
+    - SOUL.md
+    - localhost
+    - 127.0.0.1
+    - internal
+    - staging
+    - 10.
+    - 192.168.
+    - /root/
+    - /home/
+    - config
+    - workspace
+    - container
+    - pod
+    - deployment
+
+  P2:
+    - project
+    - service
+    - environment
+    - MacBook
+    - iPhone
+    - Android
+    - production
+    - development
+    - staging
+    - device
+    - hostname

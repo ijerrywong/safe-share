@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "timestamp": "2024-01-01T00:00:00Z",
+    "tool": "safe-share",
+    "version": "1.0.0",
+    "mode": "strict"
+  },
+  "summary": {
+    "P0": 13,
+    "P1": 8,
+    "P2": 2
+  },
+  "findings": [
+    {
+      "type": "password_in_url",
+      "level": "P0",
+      "category": "credential",
+      "action": "masked",
+      "original": "postgresql://admin:secret123@localhost:5432/myapp",
+      "why": "Password in URL"
+    },
+    {
+      "type": "anthropic_api_key",
+      "level": "P0",
+      "category": "credential",
+      "action": "masked",
+      "original": "sk-ant-api03-1234567890abcdef",
+      "why": "API key detected"
+    },
+    {
+      "type": "aws_access_key",
+      "level": "P0",
+      "category": "credential",
+      "action": "masked",
+      "original": "AKIAIOSFODNN7EXAMPLE",
+      "why": "AWS Access Key ID"
+    },
+    {
+      "type": "email_address",
+      "level": "P0",
+      "category": "personal",
+      "action": "masked",
+      "original": "admin@company.com",
+      "why": "Email address"
+    },
+    {
+      "type": "file_path_sensitive",
+      "level": "P1",
+      "category": "path",
+      "action": "masked",
+      "original": "/root/.openclaw/config.yaml",
+      "why": "Sensitive configuration file path"
+    }
+  ]
+}

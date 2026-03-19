@@ -1,0 +1,17 @@
+# Safe Share Dependencies
+
+# YAML parsing
+pyyaml>=6.0
+
+# Image processing
+Pillow>=10.0.0
+
+# Note: For image OCR, also install system dependencies:
+# - macOS: brew install tesseract
+# - Ubuntu: sudo apt-get install tesseract-ocr
+# - Windows: Download from https://github.com/UB-Mannheim/tesseract/wiki
+
+# Optional development dependencies:
+# pytest>=7.0.0
+# black>=23.0.0
+# pytesseract>=0.3.10

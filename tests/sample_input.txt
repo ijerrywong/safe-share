@@ -1,0 +1,33 @@
+# Sample Application Configuration (TEST DATA ONLY)
+
+# Database Connection
+DATABASE_URL=postgresql://admin:placeholder_password@localhost:5432/myapp
+REDIS_URL=redis://127.0.0.1:6379
+
+# API Configuration (EXAMPLE KEYS - NOT REAL)
+API_KEY=sk-ant-api03-PLACEHOLDER_KEY_1234567890
+OPENAI_KEY=sk-proj-PLACEHOLDER_KEY_0987654321
+GITHUB_TOKEN=ghp_PLACEHOLDER_TOKEN_abcdefghijklmnopqrstuvwxyz
+
+# AWS Credentials (PLACEHOLDER - NOT REAL)
+AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
+AWS_SECRET_ACCESS_KEY=PLACEHOLDER_SECRET_KEY
+
+# User Settings (EXAMPLE DATA)
+ADMIN_EMAIL=admin@example.com
+SUPPORT_PHONE=555-123-4567
+USER_ID=example_user_001
+
+# File Paths (EXAMPLE PATHS)
+CONFIG_FILE=/root/.exampleapp/config.yaml
+MEMORY_FILE=/home/exampleuser/.claude/MEMORY.md
+SSH_KEY=/home/exampleuser/.ssh/id_rsa
+
+# Internal URLs (EXAMPLE DOMAINS)
+INTERNAL_API=https://internal.api.example.com/v1
+STAGING_URL=https://staging-app.example.local
+
+# Project Info (EXAMPLE DATA)
+project_name=example_project
+bot_name=example_assistant_v1
+
